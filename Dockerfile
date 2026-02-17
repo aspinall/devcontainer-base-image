@@ -10,5 +10,8 @@ RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
     && apt-get install -y gh \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Install Claude Code (native installer, no Node.js needed)
+# Install Claude Code as the vscode user so it lands in /home/vscode/.local/bin
+USER vscode
 RUN curl -fsSL https://claude.ai/install.sh | bash
+USER root
+ENV PATH=/home/vscode/.local/bin:$PATH
