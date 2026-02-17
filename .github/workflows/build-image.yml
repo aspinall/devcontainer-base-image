@@ -36,10 +36,25 @@ jobs:
             type=raw,value={{date 'YYYY-MM-DD'}}
             type=sha,prefix=,format=short
 
-      - uses: docker/build-push-action@v6
+      - name: Build (local)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          push: false
+          tags: devcontainer-base-image:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Test
+        run: |
+          docker run --rm -u vscode devcontainer-base-image:test claude --version
+          docker run --rm -u vscode devcontainer-base-image:test gh --version
+
+      - name: Push
+        uses: docker/build-push-action@v6
         with:
           context: .
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           cache-from: type=gha
-          cache-to: type=gha,mode=max
