@@ -126,7 +126,7 @@ docker run --rm -u vscode devcontainer-base-image gh --version
 
 ## License
 
-This repository and its contents are provided as-is. See LICENSE file if present.
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
 ## Support
 
